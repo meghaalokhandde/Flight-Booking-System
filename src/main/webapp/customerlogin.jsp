@@ -45,8 +45,6 @@
             &nbsp;|&nbsp;
             <a href="adminlogin.jsp" style="color: #dc2626;">Admin Login</a>
         </p>
-        <%@ page import="com.ruchi.util.HtmlUtil" %>
-        <%@ page language="java" contentType="text/html; charset=UTF-8" pageEncoding="UTF-8"%>
         <!DOCTYPE html>
         <html lang="en">
         <head>
@@ -82,11 +80,11 @@
                 <h2>Customer Login</h2>
                 <p class="muted" style="font-size:14px; margin-bottom:22px;">Welcome back! Enter your account details.</p>
 
-                <% String msg = (String) request.getAttribute("msg");
+                <% msg = (String) request.getAttribute("msg");
                     if (msg != null) { %>
                 <div class="alert alert-error"><%= HtmlUtil.esc(msg) %></div>
                 <% } %>
-                <% String success = (String) request.getAttribute("success");
+                <% success = (String) request.getAttribute("success");
                     if (success != null) { %>
                 <div class="alert alert-success"><%= HtmlUtil.esc(success) %></div>
                 <% } %>
