@@ -13,32 +13,55 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ticket Confirmed - Flight Booking System</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Ticket Confirmed - SkyRoute</title>
+    <link rel="stylesheet" href="css/style.css?v=4">
 </head>
-<body class="bg-flights">
-<div class="topnav no-print">
-    <a class="brand" href="customersection.jsp">&#9992; Flight Booking</a>
-    <div class="links">
-        <span class="user-badge"><%= HtmlUtil.esc(session.getAttribute("user")) %></span>
+<body>
+<div class="nav-shell no-print">
+    <nav class="navbar">
+        <a class="brand" href="customersection.jsp"><span class="brand-mark">&#9992;</span> SkyRoute</a>
+        <div class="nav-links">
+            <a href="customersection.jsp">Home</a>
+            <a href="SearchFlightServlet">Search</a>
+            <a href="MyBookingsServlet">My Trips</a>
+            <a href="TransactionsServlet">Transactions</a>
+        </div>
+        <div class="nav-actions">
+            <span class="nav-user"><%= HtmlUtil.esc(session.getAttribute("user")) %></span>
+            <a href="LogoutServlet" class="btn btn-ghost-danger btn-sm">Logout</a>
+        </div>
+        <button type="button" class="nav-toggle" onclick="toggleNavMenu()" aria-label="Menu">&#9776;</button>
+    </nav>
+    <div id="navDrawer" class="nav-drawer">
         <a href="customersection.jsp">Home</a>
-        <a href="SearchFlightServlet">Search</a>
-        <a href="bookflightServlet">Book Ticket</a>
-        <a href="MyBookingsServlet">My Bookings</a>
+        <a href="SearchFlightServlet">Search Flights</a>
+        <a href="MyBookingsServlet">My Trips</a>
         <a href="TransactionsServlet">Transactions</a>
-        <a class="logout" href="LogoutServlet">Logout</a>
+        <a class="logout-link" href="LogoutServlet">Logout</a>
     </div>
 </div>
 
-<div class="container">
-    <div class="card" style="max-width: 720px; margin: 0 auto;">
+<main class="page-wrap">
+    <div class="stepper reveal no-print">
+        <div class="step done"><div class="step-dot">1</div><span>Search</span></div>
+        <div class="step-line done"></div>
+        <div class="step done"><div class="step-dot">2</div><span>Choose Flight</span></div>
+        <div class="step-line done"></div>
+        <div class="step done"><div class="step-dot">3</div><span>Details</span></div>
+        <div class="step-line done"></div>
+        <div class="step done"><div class="step-dot">4</div><span>Payment</span></div>
+        <div class="step-line done"></div>
+        <div class="step active"><div class="step-dot">&#10003;</div><span>Ticket</span></div>
+    </div>
+
+    <div class="panel reveal" style="max-width:740px; margin:0 auto;">
         <div class="text-center">
             <svg class="checkmark" viewBox="0 0 52 52">
                 <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
                 <path class="checkmark-check" fill="none" d="M14 27l7 7 16-16"/>
             </svg>
-            <h2 style="color:#16a34a;">Payment Successful &amp; Ticket Confirmed!</h2>
-            <p class="subtitle">Your seat has been reserved. Keep this boarding pass for reference.</p>
+            <h2 style="color:#0f766e;">Booking Confirmed!</h2>
+            <p class="muted">Your e-ticket is ready. Have a safe flight!</p>
         </div>
 
         <div class="boarding-pass">
@@ -47,34 +70,30 @@
                 <span class="badge badge-green">CONFIRMED</span>
             </div>
             <div class="bp-route">
-                <div>
-                    <small>FROM</small>
-                    <strong><%= HtmlUtil.esc(t.get("depart")) %></strong>
-                </div>
-                <div class="bp-arrow">&mdash;&mdash; &#9992; &mdash;&mdash;</div>
-                <div>
-                    <small>TO</small>
-                    <strong><%= HtmlUtil.esc(t.get("dest")) %></strong>
-                </div>
+                <div><small>FROM</small><strong><%= HtmlUtil.esc(t.get("depart")) %></strong></div>
+                <div style="color:#0d9488; font-weight:800;">&mdash;&#9992;&mdash;</div>
+                <div><small>TO</small><strong><%= HtmlUtil.esc(t.get("dest")) %></strong></div>
             </div>
             <div class="bp-grid">
-                <div><small>PASSENGER</small><div><%= HtmlUtil.esc(t.get("passengerName")) %></div></div>
-                <div><small>BOOKING ID</small><div>#<%= HtmlUtil.esc(t.get("bid")) %></div></div>
-                <div><small>DATE</small><div><%= HtmlUtil.esc(t.get("ddate")) %></div></div>
-                <div><small>TIME</small><div><%= HtmlUtil.esc(t.get("dtime")) %></div></div>
-                <div><small>SEATS</small><div><%= HtmlUtil.esc(t.get("seats")) %></div></div>
-                <div><small>AMOUNT PAID</small><div><strong>&#8377;<%= String.format("%.2f", totalAmount) %></strong></div></div>
-                <div><small>PAYMENT</small><div><%= HtmlUtil.esc(t.get("paymentLabel")) %></div></div>
-                <div><small>TXN REF</small><div><code><%= HtmlUtil.esc(t.get("txRef")) %></code></div></div>
+                <div><small>PASSENGER</small><strong><%= HtmlUtil.esc(t.get("passengerName")) %></strong></div>
+                <div><small>BOOKING ID</small><strong>#<%= HtmlUtil.esc(t.get("bid")) %></strong></div>
+                <div><small>DATE</small><strong><%= HtmlUtil.esc(t.get("ddate")) %></strong></div>
+                <div><small>TIME</small><strong><%= HtmlUtil.esc(t.get("dtime")) %></strong></div>
+                <div><small>SEATS</small><strong><%= HtmlUtil.esc(t.get("seats")) %></strong></div>
+                <div><small>AMOUNT PAID</small><strong>&#8377;<%= String.format("%.2f", totalAmount) %></strong></div>
+                <div><small>PAYMENT</small><strong><%= HtmlUtil.esc(t.get("paymentLabel")) %></strong></div>
+                <div><small>TXN REF</small><code><%= HtmlUtil.esc(t.get("txRef")) %></code></div>
             </div>
         </div>
 
-        <div class="btn-row no-print" style="justify-content:center; margin-top:24px;">
-            <button type="button" class="btn btn-primary" onclick="window.print()">&#128424; Print Ticket</button>
-            <a href="MyBookingsServlet" class="btn btn-success">My Bookings</a>
-            <a href="TransactionsServlet" class="btn btn-secondary">Transactions</a>
+        <div class="btn-row no-print mt-24" style="justify-content:center;">
+            <button type="button" class="btn btn-dark" onclick="window.print()">&#128424; Print Ticket</button>
+            <a href="MyBookingsServlet" class="btn btn-teal">My Trips</a>
+            <a href="TransactionsServlet" class="btn btn-outline">Transactions</a>
         </div>
     </div>
-</div>
+</main>
+
+<script src="js/app.js?v=4"></script>
 </body>
 </html>
