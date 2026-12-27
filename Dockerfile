@@ -6,6 +6,19 @@ WORKDIR /app
 COPY pom.xml .
 COPY src ./src
 
+RUN mkdir -p /root/.m2
+
+RUN printf '%s\n' \
+'<settings>' \
+'  <mirrors>' \
+'    <mirror>' \
+'      <id>google-central</id>' \
+'      <mirrorOf>central</mirrorOf>' \
+'      <url>https://maven-central.storage-download.googleapis.com/maven2</url>' \
+'    </mirror>' \
+'  </mirrors>' \
+'</settings>' > /root/.m2/settings.xml
+
 RUN mvn package -DskipTests
 
 FROM tomcat:9.0-jdk17-temurin
